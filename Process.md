@@ -6,11 +6,22 @@ Socket.io (websockets) komen goed van pas wanneer je een real time app wil maken
 https://socket.io/get-started/chat
 
 ### Week 2
-Na vorige week kennis gemaakt te hebben met Socket.io, is het deze week tijd voor het beginnen aan de eindopdracht. Voordat ik enig stukje code kan schrijven is het natuurlijk essentieel dat ik een helder concept heb uitgedacht. Voor het verzinnen van het concept heb ik het '10 3 1' concept toegepast. Het was de bedoeling dat je rondom een bepaalde api meerdere soorten concepten verzon.
+Na vorige week kennis gemaakt te hebben met Socket.io, is het deze week tijd voor het beginnen aan de eindopdracht. Voordat ik enig stukje code kan schrijven is het natuurlijk essentieel dat ik een helder concept heb uitgedacht. Voor het verzinnen van het concept heb ik heb ik eerst drie concepten bedacht, om daar vervolgens eentje uit te kiezen. Het was de bedoeling dat je rondom een bepaalde api meerdere soorten concepten verzon.
 
-10:
+1. Wie ben ik?:
 
-3:
+Het eerste concept wat ik verzonnen heb is gebaseerd op het spel wie ben ik.
+
+<img src='https://github.com/samclarkb/real-time-web-2122/blob/main/images/idee1.png' width='300px'/>
+
+2. Wie is het?
+
+<img src='https://github.com/samclarkb/real-time-web-2122/blob/main/images/idee2.png' width='300px'/>
+
+
+3. Letter shuffle
+
+<img src='https://github.com/samclarkb/real-time-web-2122/blob/main/images/idee3.png' width='300px'/>
 
 Uiteindelijk heb ik gekozen voor 'Wie ben ik?'. Ik heb voor dit concept gekozen, omdat dit vroeger altijd mijn lievelingspelletje was en het, naar mijn mening, uitdagend genoeg is.
 
