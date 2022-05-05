@@ -29,5 +29,19 @@ data ophalen en filteren
 
 broadcasting 
 
+### Vakantie week
+
+Het is me vorige week gelukt om 'is typing..' te broadcasten. Helaas klopt dit stukje code nog niet helemaal. Wanneer een gebruiker ooit iets heeft ingevuld in het input veld blijft 'is typing..' er voor altijd staan. Ook wanneer het input veld leeg is. De onderstaande code leek voor mij logisch alleen doet het helaas niks.
+
+``` js
+socket.on('stop-typing', function () {
+		if (input == '') {
+			return
+		}
+		feedback.innerHTML = ''
+	})
+
+```
+
 ### Week 3
 
