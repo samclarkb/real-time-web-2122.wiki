@@ -56,6 +56,9 @@ const filteredNames = data => {
 }
 ```
 
+### Data model
+Data modeling is iets compleets nieuws voor mij en na de uitleg had ik nog steeds niet echt een goed beeld van het nou precies inhoud. Wegens deze reden heb ik me nog extra verdiept in het onderwerp. Het artikel wat op Github staat dat gaat over data modeling, heeft mij hierbij goed geholpen.
+
 broadcasting 
 
 ## Vakantie week
