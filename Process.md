@@ -31,7 +31,6 @@ Uiteindelijk heb ik gekozen voor 'Wie ben ik?'. Ik heb voor dit concept gekozen,
 API link: https://naruto-api.herokuapp.com/api/v1/characters
 
 
-
 Het fetchen via de server ging vrij gemakkelijk. Ik heb de data alleen wel eerst een beetje moeten opschonen. De characters die een voor en een achternaam hebben waren voorzien van een underscore. Dit vond ik er niet mooi uitzien, dus heb ik met behulp van replace de underscore vervangen door een spatie. Deze functie heb ik vervolgens aangeroepen in de fetch, zodat ik de schone data render.
 
 ``` js
@@ -56,8 +55,6 @@ const filteredNames = data => {
 	return filterNames
 }
 ```
-
-data ophalen en filteren
 
 broadcasting 
 
