@@ -30,28 +30,42 @@ socket.on('chat-message', msg => {
 })
 ```
 
-Het server side stuk voor de basic chat room is nu klaar, ik ga nu over op de client. In ieder EJS component waarin ik Socket.io gebruik, include ik de head.ejs component. In de head.ejs maak ik verbinding met socket.io door naar socket.io te verwijzen in de script tag. Als je hier niet naar refereert zal Socket.io niet werken op de client.
+Het server side stuk voor de basic chat room is nu klaar, ik ga nu over op de client. In ieder EJS component waarin ik Socket.io gebruik, include ik de head.ejs component. In de head.ejs maak ik verbinding met socket.io door naar socket.io te verwijzen in de script tag. Als je hier niet naar refereert zal Socket.io niet werken op de client. In dezelfde head component maak ik ook connectie met de client javascript file.
 
 ``` js
 <script src="/socket.io/socket.io.js" defer></script> // Using the socket.io library 
 <script type="module" src="scripts/script.js" defer></script> // refers to the client side javascript file 
 ```
-
-In dezelfde head component maak ik ook connectie met de client javascript file.
+First things first, ervoor zorgen dat ik globaal toegang heb tot de socket.io object binnen de client side Javascript file.
 
 ``` js
+const socket = io()
+```
+
+De onderstaande code bevindt zich in script.js (client). We beginnen met socket te laten luisteren naar het 'chat-message' event die we hebben gemitted vanuit de server naar de client.
+
+``` js
+// listening to the emitted event from the client
+socket.on('chat-message', msg => {
+	const item = document.createElement('li') // create list items
+	item.textContent = `${msg.msg}` // putting the message (data) into the just created list item
+	messages.appendChild(item)
+})
+
+// chatForm refers to the form were the user typing and submitting his messages
 chatForm.addEventListener('submit', event => {
 		event.preventDefault() // prevents the page from reloading
                 // if there is at least one character inside the input field
 		if (input.value) { 
 			socket.emit('chat-message', {
 				msg: input.value, // refers to what the user has typed in the input field
-				nickname: username, // refers to the user who send the message
 			})
 			input.value = ''
 		}
 	})
 ``` 
+
+Nu ik de basic chat app werkende heb is het tijd om deze uit te breiden. Iets wat ik graag wil toevoegen is dat de gebruiker weet van wie een bepaald bericht komt. Daarvoor moet ik iedere gebruiker een username laten invullen, zodat ik deze vervolgens kan meegeven met een bericht. 
 
 
 
