@@ -5,6 +5,18 @@ Na de introductie presentatie van Justus ben ik eerst onderzoek gaan doen naar S
 
 Socket.io (websockets) komen goed van pas wanneer je een real time app wil maken. In sommige gevallen wil je dat er data wordt ingeladen zonder dat de gebruiker de pagina herlaadt. Denk bijvoorbeeld aan whatsapp en Facetime. Socket.io kan ervoor zorgen dat client een 101 (switching protocols, TCP/IP) verbinding maakt met de server. Deze verbinding zorgt ervoor dat er data met erg weinige vertraging verstuurd kan worden. 
 
+Nu ik het concept van Sockets voor mezelf helder heb, kan ik gaan beginnen met het maken van mijn eerste chat room. Ik zal al mijn bevindingen hieronder noteren.
+
+Socket.io is een NPM package, dus het eerste wat je moet doen is het downloaden. Dit heb ik gedaan via de command line door 'npm i socket.io' uit te voeren. Om vervolgens connectie te maken met socket.io zeg je door middel van require("soclet.io") tegen Javascript dat je socket.io wilt gebruiken. Je moet ook communiceren op welke port socket.io moet draaien, dit doe je door er een functie van te maken. Binnen de parameters geef je het nummer van de port mee. Vervolgens maak ik hier een variable van, zodat ik hem kan gebruiken wanneer bepaalde gebeurtenissen zich voordoen. In het onderstaande voorbeeld zie je io.on("connection"). .on luistert naar een bepaalde gebeurtenis en in dit geval is dat 'connection'. Dus wanneer de client een connectie maakt met de server wordt er in dit geval connected naar de console gelogd.
+
+``` js
+const io = require("socket.io")(3000)
+
+io.on("connection", socket => { // "connection" this function wil be executed whenever the client makes an connection with the server
+console.log("connected")
+})
+``` 
+
 
 
 ## Week 2
