@@ -15,13 +15,43 @@ const io = require("socket.io")(3000)
 io.on("connection", socket => { // "connection" this function wil be executed whenever the client makes an connection with the server
 console.log("connected")
 })
-``` 
+```
 
-In ieder EJS component waarin ik Socket.io gebruik, include ik de head.ejs component. In de head.ejs maak ik verbinding met socket.io door naar socket.io te verwijzen in de script tag. Als je hier niet naar refereert zal Socket.io niet werken op de client.
+Nu de connectie is gemaakt en we toegang hebben tot het socket object kunnen we events toevoegen. Ik wil ervoor zorgen dat gebruiker berichten naar elkaar kunnen versturen. In het onderstaande voorbeeld maak ik een event aan genaamd 'chat-message' met de parameter 'msg'. met io.emit zorg ik ervoor dat de data naar iedere gebruiker wordt verstuurd. 'msg' is nu nog niks, maar dit geef ik zometeen in de client betekenis.
 
 ``` js
-<script src="/socket.io/socket.io.js" defer></script>
+io.on("connection", socket => { // "connection" this function wil be executed whenever the client makes an connection with the server
+console.log("connected")
+
+//chat-message refers to a custom event and msg refers to the actual data
+socket.on('chat-message', msg => { 
+		io.emit('chat-message', msg)
+	})
+})
 ```
+
+Het server side stuk voor de basic chat room is nu klaar, ik ga nu over op de client. In ieder EJS component waarin ik Socket.io gebruik, include ik de head.ejs component. In de head.ejs maak ik verbinding met socket.io door naar socket.io te verwijzen in de script tag. Als je hier niet naar refereert zal Socket.io niet werken op de client.
+
+``` js
+<script src="/socket.io/socket.io.js" defer></script> // Using the socket.io library 
+<script type="module" src="scripts/script.js" defer></script> // refers to the client side javascript file 
+```
+
+In dezelfde head component maak ik ook connectie met de client javascript file.
+
+``` js
+chatForm.addEventListener('submit', event => {
+		event.preventDefault() // prevents the page from reloading
+                // if there is at least one character inside the input field
+		if (input.value) { 
+			socket.emit('chat-message', {
+				msg: input.value, // refers to what the user has typed in the input field
+				nickname: username, // refers to the user who send the message
+			})
+			input.value = ''
+		}
+	})
+``` 
 
 
 
