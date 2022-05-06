@@ -17,6 +17,12 @@ console.log("connected")
 })
 ``` 
 
+In ieder EJS component waarin ik Socket.io gebruik, include ik de head.ejs component. In de head.ejs maak ik verbinding met socket.io door naar socket.io te verwijzen in de script tag. Als je hier niet naar refereert zal Socket.io niet werken op de client.
+
+``` js
+<script src="/socket.io/socket.io.js" defer></script>
+```
+
 
 
 ## Week 2
@@ -98,4 +104,10 @@ socket.on('stop-typing', function () {
 ```
 
 ## Week 3
+Dit is de week waarin ik het eindproduct moet opleveren. Ik heb voor mezelf een lijstje gemaakt met dingen die ik deze week wil doen:
+- is typing.. broadcast verwijderen wanneer de het input veld leeg is 
+- Data model kloppend maken 
+- De gebruiker één random character toewijzen
+- De gebruikers een room laten maken en kunnen joinen
+- De gebruiker laten weten wanneer hij het juiste character heeft geraden (als ik genoeg tijd heb)
 
