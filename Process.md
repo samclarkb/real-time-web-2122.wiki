@@ -13,16 +13,20 @@ Na vorige week kennis gemaakt te hebben met Socket.io, is het deze week tijd voo
 
 1. Wie ben ik?:
 
-Het eerste concept wat ik verzonnen heb is gebaseerd op het spel wie ben ik.
+Het eerste concept wat ik verzonnen heb is gebaseerd op het spel wie ben ik. Het idee is dat gebruikers een room aan kunnen maken van max 2 personen en dan tegen elkaar wie ben ik kunnen spelen. De twee spelers krijgen beide een 'spelbord' met daarop een stuk of 20 gezichten (+ naam). Daarna is het de beurt aan de eerste speler om een vraag te stellen over het desbetreffende kaartje. Iedere vraag moet beantwoord worden met ja of nee, dus er kunnen geen open vragen worden gesteld. Een vraag die bijvoorbeeld kan is: is het een vrouw? Stel dat klopt, dan kan jij alle gezichten van de mannen dichtklappen en dan ben je weer een stap dichterbij de winst. Daarna mag de andere speler een vraag stellen.
 
 <img src='https://github.com/samclarkb/real-time-web-2122/blob/main/images/idee1.png' width='300px'/>
 
 2. Wie is het?
 
+Bij dit concept krijgen de gebruikers de omtrek van een personage te zien. Daarbij krijgen ze de keuze uit vier verschillende antwoorden en het is aan de gebruikers om het juiste antwoord te herkennen. Dit spel kan met meer dan twee personen gespeeld worden. De persoon die het als eerste goed heeft, wint de betreffende ronde en krijgt 1 punt.
+
 <img src='https://github.com/samclarkb/real-time-web-2122/blob/main/images/idee2.png' width='300px'/>
 
 
 3. Letter shuffle
+
+Het volgende concept is afgeleid van het 19 letterwoord van Lingo. Met dit spel zitten er ook weer verschillende gebruikers in een room, dit kunnen er meer dan twee zijn. Alle gebruikers krijgen allemaal hetzelfde door elkaar geschudde woord te zien. Het is aan de gebruiker om te achterhalen welk woord er bedoeld wordt. Degene die het woord als eerste goed raadt, heeft deze ronde gewonnen.
 
 <img src='https://github.com/samclarkb/real-time-web-2122/blob/main/images/idee3.png' width='300px'/>
 
@@ -59,7 +63,11 @@ const filteredNames = data => {
 ```
 
 ### Data model
-Data modeling is iets compleets nieuws voor mij en na de uitleg had ik nog steeds niet echt een goed beeld van het nou precies inhoud. Wegens deze reden heb ik me nog extra verdiept in het onderwerp. Het artikel wat op Github staat dat gaat over data modeling, heeft mij hierbij goed geholpen.
+Data modeling is iets compleets nieuws voor mij en na de uitleg had ik nog steeds niet echt een goed beeld van het nou precies inhoud. Wegens deze reden heb ik me nog extra verdiept in het onderwerp. Het artikel wat op Github staat dat gaat over data modeling, heeft mij hierbij goed geholpen. Een data model zorgt ervoor dat alle data die je gebruikt in kaart wordt gebracht. Het is een overzicht van de data en wat de relaties zijn tussen de verschillende data types. Hieronder zie je mijn voorlopige data model, de kans is groot dat dit in de aankomende week nog wordt aangepast.
+
+<img src='https://github.com/samclarkb/real-time-web-2122/blob/main/images/dataModel0.9.png' width='500px'/>
+
+
 
 broadcasting 
 
