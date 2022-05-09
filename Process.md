@@ -60,7 +60,7 @@ chatForm.addEventListener('submit', event => {
 			socket.emit('chat-message', {
 				msg: input.value, // refers to what the user has typed in the input field
 			})
-			input.value = ''
+			input.value = '' // clears out the input field when someone submitted an message
 		}
 	})
 ``` 
@@ -98,8 +98,8 @@ Uiteindelijk heb ik gekozen voor 'Wie ben ik?'. Ik heb voor dit concept gekozen,
 
 API link: https://naruto-api.herokuapp.com/api/v1/characters
 
-
 Het fetchen via de server ging vrij gemakkelijk. Ik heb de data alleen wel eerst een beetje moeten opschonen. De characters die een voor en een achternaam hebben waren voorzien van een underscore. Dit vond ik er niet mooi uitzien, dus heb ik met behulp van replace de underscore vervangen door een spatie. Deze functie heb ik vervolgens aangeroepen in de fetch, zodat ik de schone data render.
+
 
 ``` js
 app.get('/chat', (req, res) => {
@@ -123,6 +123,11 @@ const filteredNames = data => {
 	return filterNames
 }
 ```
+
+### Display Username 
+Om duidelijk te maken met wie een gebruiker aan het chatten is, wil ik voor ieder bericht de afzender van het bericht zetten. 
+
+
 
 ### Data model
 Data modeling is iets compleets nieuws voor mij en na de uitleg had ik nog steeds niet echt een goed beeld van het nou precies inhoud. Wegens deze reden heb ik me nog extra verdiept in het onderwerp. Het artikel wat op Github staat dat gaat over data modeling, heeft mij hierbij goed geholpen. Een data model zorgt ervoor dat alle data die je gebruikt in kaart wordt gebracht. Het is een overzicht van de data en wat de relaties zijn tussen de verschillende data types. Hieronder zie je mijn voorlopige data model, de kans is groot dat dit in de aankomende week nog wordt aangepast.
@@ -191,12 +196,14 @@ Hier emit ik de username naar de server binnen het _user-connected_ event
 ```js
 socket.emit('user-connected', username)
 ```
+server side:
 
 ```js
 socket.on('user-connected', username => {
-		io.emit('user-connected', username)
-})
+	io.emit('user-connected', username)
+}) 
 ```
+Vervolgens heb ik een functie in de client geschreven die luistert naar de _user-connected_ event en toegang heeft tot de, vanuit de server meegegeven, username. De code comments beschrijven per regel wat de functie doet.
 
 ``` js 
 socket.on('user-connected', username => {
