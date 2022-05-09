@@ -182,3 +182,7 @@ Nu heb ik binnen mijn ejs component toegang tot het willekeurige object. Iedere 
 <h4><%= randomCharacter.name %></h4>
 <div id="givenCharacter" style="background-image: url(<%=randomCharacter.images[0] %>)"></div>
 ```
+
+### Username is connected 
+Ik laat nu aan de gebruiker weten wanneer er een user connectie maakt of wanneer er een gebruiker de connectie met de server verbreekt. Ik wil deze functie optimaliseren naar een functie waar de gebruiker ziet wie er connectie maakt en wie er de connectie verbreekt.
+
