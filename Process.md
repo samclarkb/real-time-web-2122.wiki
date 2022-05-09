@@ -155,3 +155,22 @@ Dit is de week waarin ik het eindproduct moet opleveren. Ik heb voor mezelf een 
 - De gebruikers een room laten maken en kunnen joinen
 - De gebruiker laten weten wanneer hij het juiste character heeft geraden (als ik genoeg tijd heb)
 
+### Random character
+Ik ben de week begonnen met het toe te wijzen van één random character aan de gebruiker. Ik ben begonnen met het schrijven van een functie die een random object uit de array haalt. De onderstaande code laat zien hoe ik dat heb gedaan.
+
+``` js
+const randomizer = data => {
+	return data[Math.floor(Math.random() * data.length)] // takes one random object out of the array
+}
+```
+Vervolgens render ik de onderstaande data in de fetch. Randomizer is de functie die ik hierboven heb aangemaakt en met (data.slice(24, 38)) zeg ik dat hij het willekeurige object binnen de range van 24 tot 38 moet halen.
+
+``` js
+randomCharacter: randomizer(data.slice(24, 38)), // applying the randomCharacter function to the characters 24 till 38
+```
+Nu heb ik binnen mijn ejs component toegang tot het willekeurige object. Iedere keer dat de gebruiker opnieuw connectie maakt met de server, wordt er een nieuw willekeurig character toegewezen.
+
+``` js 
+<h4><%= randomCharacter.name %></h4>
+<div id="givenCharacter" style="background-image: url(<%=randomCharacter.images[0] %>)"></div>
+```
