@@ -184,5 +184,25 @@ Nu heb ik binnen mijn ejs component toegang tot het willekeurige object. Iedere 
 ```
 
 ### Username is connected 
-Ik laat nu aan de gebruiker weten wanneer er een user connectie maakt of wanneer er een gebruiker de connectie met de server verbreekt. Ik wil deze functie optimaliseren naar een functie waar de gebruiker ziet wie er connectie maakt en wie er de connectie verbreekt.
+Ik laat nu aan de gebruiker weten wanneer er een user connectie maakt of wanneer er een gebruiker de connectie met de server verbreekt. Ik wil deze functie optimaliseren naar een functie waar de gebruiker ziet wie er connectie maakt en wie er de connectie verbreekt. Het is me uiteindelijk alleen gelukt om te laten zien welke user er een connectie heeft gemaakt.
+
+Hier emit ik de username naar de server binnen het _user-connected_ event 
+
+```js
+socket.emit('user-connected', username)
+```
+
+```js
+socket.on('user-connected', username => {
+		io.emit('user-connected', username)
+})
+```
+
+``` js 
+socket.on('user-connected', username => {
+	const item = document.createElement('li') // creates an list item
+	messages.appendChild(item) // appends the new list item to the unordered list
+	item.textContent = username + ' is connected' // Displays who is connected
+})
+```
 
