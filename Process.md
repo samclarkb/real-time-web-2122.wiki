@@ -155,6 +155,14 @@ Dit is de week waarin ik het eindproduct moet opleveren. Ik heb voor mezelf een 
 - De gebruikers een room laten maken en kunnen joinen
 - De gebruiker laten weten wanneer hij het juiste character heeft geraden (als ik genoeg tijd heb)
 
+Voor en tijdens de vakantie stuitte ik op het probleem dat _username is typing.._ niet werd verwijderd wanneer de gebruiker stopte met typen. Na lang zoeken heb ik Daan (student assistent) om hulp gevraagd en die wist het probleem gelijk te vinden. Ik was vergeten om het _stop typing_ event te emitten naar de client, erg dom dus.
+
+```js
+socket.on('stop-typing', data => {
+	io.emit('stop-typing', data)
+})
+```
+
 ### Random character
 Ik ben de week begonnen met het toe te wijzen van één random character aan de gebruiker. Ik ben begonnen met het schrijven van een functie die een random object uit de array haalt. De onderstaande code laat zien hoe ik dat heb gedaan.
 
