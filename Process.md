@@ -217,13 +217,13 @@ socket.on('user-connected', username => {
 })
 ```
 
-### Chatroom scrol
+### Chatroom scroll
 Deze week stuitte ik weer op een ander probleem. Wanneer er meer berichten in het frame staan dan dat er in het scherm past, liepen de berichten door naar beneden. Dit is natuurlijk niet wenselijk. Ik wilde precies hetzelfde hebben als wat er gebeurd bij whatsapp. Daar zie je de meest recente berichten en worden de berichten niet meer op het scherm passen naar boven gedrukt.
 
 Dit heb ik toegevoegd aan de events waar er iets wordt getoond in de chatroom, zodat er wordt gescrold naar de meest recente berichten.
 
 ```js
-// scrolls to the bottom of the ul, so the most recent message are shown
+messages.scrollTop = messages.scrollHeight // scrolls to the bottom of the ul, so the most recent message are shown
 ```
 En ik heb een overflow-y scroll op the UL (list met alle messages) toegepast.
 
@@ -233,3 +233,5 @@ height: 90vh;
 overflow-y: scroll;
 }
 ```
+
+### Correct answer
