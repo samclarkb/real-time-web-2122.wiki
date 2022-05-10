@@ -235,3 +235,6 @@ overflow-y: scroll;
 ```
 
 ### Correct answer
+In eerste instantie wilde ik rooms toevoegen, maar door gebrek aan tijd heb ik ervoor gekozen om dit niet doen. In plaats van rooms ga ik proberen om een functie te schrijven die de gebruiker laat weten wanneer hij/zij het correcte antwoord heeft ingevoerd. Het is me uiteindelijk gelukt, maar ik heb hier wel het meeste moeite mee gehad. 
+
+<img src='https://github.com/samclarkb/real-time-web-2122/blob/main/images/correctAnswer.png' width='500px'/>
