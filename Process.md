@@ -125,7 +125,7 @@ const filteredNames = data => {
 ```
 
 ### Display Username 
-Om duidelijk te maken met wie een gebruiker aan het chatten is, wil ik voor ieder bericht de afzender van het bericht zetten. 
+Om duidelijk te maken met wie een gebruiker aan het chatten is, wil ik bij ieder bericht de afzender van het bericht weergeven. 
 
 ``` js
 const username = new URLSearchParams(window.location.search).get('nickname')
@@ -138,9 +138,6 @@ Data modeling is iets compleets nieuws voor mij en na de uitleg had ik nog steed
 
 <img src='https://github.com/samclarkb/real-time-web-2122/blob/main/images/dataModel0.9.png' width='500px'/>
 
-
-
-broadcasting 
 
 ## Vakantie week
 
@@ -237,14 +234,47 @@ overflow-y: scroll;
 ### Correct answer
 In eerste instantie wilde ik rooms toevoegen, maar door gebrek aan tijd heb ik ervoor gekozen om dit niet doen. In plaats van rooms ga ik proberen om een functie te schrijven die de gebruiker laat weten wanneer hij/zij het correcte antwoord heeft ingevoerd. Het is me uiteindelijk gelukt, maar ik heb hier wel het meeste moeite mee gehad. 
 
-Ik heb wat code toegevoegd aan de chat-message socket event, omdat ik wil dat de applicatie feedback stuurt op basis van de inhoud van het bericht van de gebruiker. 
+Ik ben begonnen met het omzetten van het fetch request. De fetch request gebeurde eerst binnen de chat route en het nadeel hiervan was, is dat ik de opgehaalde data nergens anders kon gebruiken. Ik heb de fetch request nu in een globale variable gezet, zodat ik de data overal kan gebruiken. Ik heb de data buiten de app.get nodig om te kijken om een gebruiker het correcte antwoord heeft ingevuld.
+
+```js
+app.get('/', (req, res) => {
+	fetchData() // Declaring the fetch function on the home page
+	res.render('home')
+})
+```
+
+```js
+const correctAnswer = (character, nickname) => {
+	// pushes the name of the character and the nickname into the empty array
+	characterAndNicknameArray.push({
+		character: character.name,
+		name: nickname,
+	})
+}
+```
+
+```js
+socket.on('new-user', user => {
+	nickname = user.username // getting the username of the Client
+	if (randomCharacter) {
+		correctAnswer(randomCharacter, nickname)
+	}
+	console.log(characterAndNicknameArray) // logging the username + the character of an specific user
+})
+```
+
+Ik heb wat code toegevoegd aan de chat-message socket event, omdat ik wil dat de applicatie feedback stuurt op basis van de inhoud van het bericht van de gebruiker. De if statement kijkt of de value van character uit de characterAndNicknameArray array, gelijk staat aan wat de gebruiker heeft ingevoerd in het input veld. Als dit het geval is, wordt er _Computer: Correct!_ weergegeven in de messages ul.
 
 ``` js
+// search within the array variable if character.name is equal to the message. If so, correct will be displayed in the chat room.
+// character refers to character.name within the characterAndNicknameArray array
 if (array.find(item => {
 	return item.character === msg.msg // Checks if the user filled in the correct character as answer
 })) 
 {io.emit('chat-message', { nickname: 'Computer', msg: 'Correct!' }) // Displays Computer: correct! when a user guesses the right answer
 }
 ```
+
+Hier zie je dat wanneer een gebruiker de juiste naam invoert, er _Correct!_ wordt weergegeven.
 
 <img src='https://github.com/samclarkb/real-time-web-2122/blob/main/images/correctAnswer.png' width='500px'/>
