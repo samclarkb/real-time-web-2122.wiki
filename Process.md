@@ -237,4 +237,14 @@ overflow-y: scroll;
 ### Correct answer
 In eerste instantie wilde ik rooms toevoegen, maar door gebrek aan tijd heb ik ervoor gekozen om dit niet doen. In plaats van rooms ga ik proberen om een functie te schrijven die de gebruiker laat weten wanneer hij/zij het correcte antwoord heeft ingevoerd. Het is me uiteindelijk gelukt, maar ik heb hier wel het meeste moeite mee gehad. 
 
+Ik heb wat code toegevoegd aan de chat-message socket event, omdat ik wil dat de applicatie feedback stuurt op basis van de inhoud van het bericht van de gebruiker. 
+
+``` js
+if (array.find(item => {
+	return item.character === msg.msg // Checks if the user filled in the correct character as answer
+})) 
+{io.emit('chat-message', { nickname: 'Computer', msg: 'Correct!' }) // Displays Computer: correct! when a user guesses the right answer
+}
+```
+
 <img src='https://github.com/samclarkb/real-time-web-2122/blob/main/images/correctAnswer.png' width='500px'/>
