@@ -272,6 +272,7 @@ const correctAnswer = (character, nickname) => {
 	})
 }
 ```
+De if statement checkt of randomCharacter wordt uitgevoerd. Mocht dit het geval zijn dan wordt de functie correctAnswer uitgevoerd met de twee parameters als data. randomCharacter en nickname worden in dit geval dus toegevoegd aan de lege array. Dus iedere keer wanneer er zich een nieuwe gebruiker voordoet, wordt de character en de username van die gebruiker  in de characterAndNicknameArray array gestopt.
 
 ```js
 socket.on('new-user', user => {
