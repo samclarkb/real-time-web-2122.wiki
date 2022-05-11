@@ -261,6 +261,7 @@ app.get('/', (req, res) => {
 	res.render('home')
 })
 ```
+De onderstaande functie zet twee losse strings in een array. De functie voegt namelijk de username en de aangewezen character in een array. Wanneer ik deze functie aanroep op het moment wanneer er een nieuwe gebruiker wordt gemaakt, kan ik door middel van een console log zien welke character een gebruiker toegewezen heeft gekregen.
 
 ```js
 const correctAnswer = (character, nickname) => {
