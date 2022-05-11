@@ -125,10 +125,29 @@ const filteredNames = data => {
 ```
 
 ### Display Username 
-Om duidelijk te maken met wie een gebruiker aan het chatten is, wil ik bij ieder bericht de afzender van het bericht weergeven. 
+Om duidelijk te maken met wie een gebruiker aan het chatten is, wil ik bij ieder bericht de afzender van het bericht weergeven. Ten eerste zet ik de ingevoerde username in een globale variable, zodat ik deze op een later moment kan gebruiken.
 
 ``` js
 const username = new URLSearchParams(window.location.search).get('nickname')
+```
+
+Voorheen verzond ik alleen de data binnen het input veld (message/bericht) naar de client. Maar nu voeg ik daar de username aan toe. Dus wanneer de gebruiker nu een bericht verstuurd wordt het bericht en de username naar de client verzonden. De if statement kijkt of er iets van een character binnen het input veld staat.
+
+```js
+// Checks if there is some data within the input field
+if (input.value) {
+	socket.emit('chat-message', {
+		msg: input.value, // refers to what the user has typed in the input field
+		nickname: username, // refers to the user who send the message
+	})
+	input.value = '' // clears out the input field when someone submitted an message
+}
+```
+
+Als laatste voeg de onderstaande regel code toe. Dit zorgt ervoor dat naast het ingevoerde bericht, ook de nickname van de afzender wordt weergegeven. ${msg.nickname} refereert naar de nickname van de afzender.
+
+```js
+item.textContent = `${msg.nickname}: ${msg.msg}` // displays the message and the nickname in the just created list item
 ```
 
 
